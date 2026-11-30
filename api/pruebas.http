@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:3001
+
+### 1. Estado de la API
+GET {{baseUrl}}/
+
+### 2. Listar todos los productos
+GET {{baseUrl}}/api/productos
+
+### 3. Listar productos filtrados por categoría
+GET {{baseUrl}}/api/productos?categoria=iluminacion
+
+### 4. Obtener un producto existente por id
+GET {{baseUrl}}/api/productos/1
+
+### 5. Error 404: obtener un producto que no existe
+GET {{baseUrl}}/api/productos/9999
+
+### 6. Crear un producto válido (201)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Regleta inteligente WiFi",
+  "categoria": "oficina",
+  "precio": 75000,
+  "potenciaVieja": 15,
+  "potenciaNueva": 2,
+  "horasDia": 12,
+  "descripcion": "Corta el consumo fantasma de equipos en espera desde el celular.",
+  "caracteristicas": ["Control por horario", "Medición de consumo", "Protección contra picos"]
+}
+
+### 7. Error 400: crear un producto con datos inválidos
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "categoria": "invalida",
+  "precio": -500
+}
+
+### 8. Actualizar un producto existente (PUT)
+PUT {{baseUrl}}/api/productos/9
+Content-Type: application/json
+
+{
+  "precio": 69900,
+  "descripcion": "Regleta inteligente WiFi con corte automático de consumo fantasma."
+}
+
+### 9. Borrar un producto (DELETE)
+DELETE {{baseUrl}}/api/productos/9
+
+### 10. Crear un pedido con productos del carrito (POST)
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "Laura Gómez",
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 4, "cantidad": 1 }
+  ]
+}
+
+### 11. Listar los pedidos registrados (GET)
+GET {{baseUrl}}/api/pedidos

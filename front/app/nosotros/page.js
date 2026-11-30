@@ -23,6 +23,13 @@ export default function NosotrosPagina() {
               migración a arquitectura con API Express, SQLite y Next.js.
             </p>
           </article>
+          <article className="tarjeta">
+            <h3>Joel De Arco</h3>
+            <p>
+              <strong>Rol:</strong> desarrollador backend. Implementación de la API
+              REST en tres capas con Express, base de datos SQLite y pruebas HTTP.
+            </p>
+          </article>
         </section>
       </main>
       <PiePagina />

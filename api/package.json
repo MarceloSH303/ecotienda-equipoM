@@ -1,0 +1,18 @@
+{
+  "name": "mabeth-energy-api",
+  "version": "1.0.0",
+  "description": "API por capas con Express y SQLite para la EcoTienda MaBeth Energy (EA3)",
+  "type": "module",
+  "scripts": {
+    "crear-bd": "node --disable-warning=ExperimentalWarning src/bd/crearBd.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/servidor.js",
+    "start": "node --disable-warning=ExperimentalWarning src/servidor.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
